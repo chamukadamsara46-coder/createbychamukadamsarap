@@ -4,7 +4,7 @@ Animated mobile e-invitation. Opens with a glowing 3D particle ring around the A
 
 - **Event:** 14–17 January 2027 · BMICH, Colombo · Booths H1–H5
 - **Contact:** 076 565 6555 · https://accoladeventures.com/
-- `index.html` is the whole invitation; `assets/` holds logos, banners, music and the share-section video.
+- `index.html` is the whole invitation; `assets/` holds logos (4K transparent masters in `assets/logo-4k/`), banners, music and the share-section video.
 
 ## Publish free (GitHub Pages)
 1. Create a repository on GitHub and upload everything in this folder (keep the `assets` folder next to `index.html`).
