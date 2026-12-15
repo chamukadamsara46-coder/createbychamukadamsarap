@@ -26,3 +26,5 @@ Animated mobile e-invitation. Opens with a glowing 3D particle ring around the A
 - **Winter rain:** slow-motion round raindrops fall over the whole invitation, and the gold accents are now icy blue. Speed/amount: see the `winter rain` script at the end of `index.html` (`9+Math.random()*9` = seconds per drop, bigger is slower; `60` = number of drops). Remove: delete the `<div id="rain">` line and that script.
 
 - **Images:** all logos, banners and pictures are now embedded inside `index.html`, so they show even if the `assets` folder is missing. Keep the `assets` folder next to `index.html` for the music and background video. Always extract the zip fully (do not open index.html from inside the zip) and upload the `assets` folder to GitHub too.
+
+- **Expo fireworks video:** the "The Expo" (Four Days) section has a looping fireworks video behind it: `assets/expo-fireworks-4k.mp4` (4K, large screens) and `assets/expo-fireworks-1080.mp4` (phones). Keep both in `assets`. Replace them with your own clip of the same names to change it.
