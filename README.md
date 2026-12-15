@@ -27,4 +27,7 @@ Animated mobile e-invitation. Opens with a glowing 3D particle ring around the A
 
 - **Images:** all logos, banners and pictures are now embedded inside `index.html`, so they show even if the `assets` folder is missing. Keep the `assets` folder next to `index.html` for the music and background video. Always extract the zip fully (do not open index.html from inside the zip) and upload the `assets` folder to GitHub too.
 
-- **Expo fireworks video:** the "The Expo" (Four Days) section has a looping fireworks video behind it: `assets/expo-fireworks-4k.mp4` (4K, large screens) and `assets/expo-fireworks-1080.mp4` (phones). Keep both in `assets`. Replace them with your own clip of the same names to change it.
+
+- **Expo background picture:** the "The Expo" section now has the expo-hall photo behind it (embedded in `index.html`; a copy is `assets/expo-hall-bg.jpg`), behind it.
+
+- **Music:** `assets/music.mp3` is a 50-second cut (with soft fade in/out) of the background track; it loops. To use the full track, replace the file.
