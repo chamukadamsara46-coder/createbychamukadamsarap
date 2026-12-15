@@ -24,3 +24,5 @@ Animated mobile e-invitation. Opens with a glowing 3D particle ring around the A
 - The hero (3D hologram), opening (particle ring) and footer (light streaks) backgrounds are drawn in code, so they stay sharp at any resolution including 4K.
 
 - **Winter rain:** slow-motion round raindrops fall over the whole invitation, and the gold accents are now icy blue. Speed/amount: see the `winter rain` script at the end of `index.html` (`9+Math.random()*9` = seconds per drop, bigger is slower; `60` = number of drops). Remove: delete the `<div id="rain">` line and that script.
+
+- **Images:** all logos, banners and pictures are now embedded inside `index.html`, so they show even if the `assets` folder is missing. Keep the `assets` folder next to `index.html` for the music and background video. Always extract the zip fully (do not open index.html from inside the zip) and upload the `assets` folder to GitHub too.
