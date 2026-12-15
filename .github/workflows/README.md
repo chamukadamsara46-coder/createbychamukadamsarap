@@ -1,0 +1,24 @@
+# AccoladeVentures – Sri Lanka Expo 2027 · Digital Invitation
+
+Animated mobile e-invitation. Opens with a glowing 3D particle ring around the AV logo (tap the logo), then: hero with live 3D hologram background and countdown, group companies, exhibition gallery, 4-day timeline with calendar save, venue and directions, share button, and a contact footer with flowing light-streak background. Background music plays after the guest taps the logo.
+
+- **Event:** 14–17 January 2027 · BMICH, Colombo · Booths H1–H5
+- **Contact:** 076 565 6555 · https://accoladeventures.com/
+- `index.html` is the whole invitation; `assets/` holds logos, banners, music and the share-section video.
+
+## Publish free (GitHub Pages)
+1. Create a repository on GitHub and upload everything in this folder (keep the `assets` folder next to `index.html`).
+2. Settings → Pages → Branch: `main` / root → Save.
+3. Your link: `https://<your-username>.github.io/<repo-name>/` – share this in WhatsApp.
+
+(Netlify Drop, Cloudflare Pages or any web host also works: just upload the folder.)
+
+## Before you send it
+- **WhatsApp preview picture:** in `index.html`, near the top, the `og:image` line points to `https://YOUR-LINK/assets/og-image.jpg`. Replace `YOUR-LINK` with your live address (for example `your-username.github.io/repo-name`).
+- **Music:** `assets/music.mp3` (Netuno Soundtracks, "Empower the Future"). Please keep to the licence terms of that track.
+
+## Edit
+- Companies: the `CO` list in the script (names, and the `assets/logo-*.png` / `assets/banner-*.jpg` files). Replace any image by overwriting the file in `assets/` with the same name.
+- Contact number / website: search for `076 565 6555` and `accoladeventures.com` in `index.html` (footer).
+- Share-section background: `assets/share-bg-4k.mp4` (3840 px wide, plays once, holds the final frame) with `assets/share-bg-poster.png` as its still image.
+- The hero (3D hologram), opening (particle ring) and footer (light streaks) backgrounds are drawn in code, so they stay sharp at any resolution including 4K.
