@@ -1,33 +1,45 @@
-# AccoladeVentures – Sri Lanka Expo 2027 · Digital Invitation
+# AccoladeVentures – Sri Lanka Expo 2027 · Visitor Feedback Page
 
-Animated mobile e-invitation. Opens with a glowing 3D particle ring around the AV logo (tap the logo), then: hero with live 3D hologram background and countdown, group companies, exhibition gallery, 4-day timeline with calendar save, venue and directions, share button, and a contact footer with flowing light-streak background. Background music plays after the guest taps the logo.
-
-- **Event:** 14–17 January 2027 · BMICH, Colombo · Booths H1–H5
-- **Contact:** 076 565 6555 · https://accoladeventures.com/
-- `index.html` is the whole invitation; `assets/` holds logos (4K transparent masters in `assets/logo-4k/`), banners, music and the share-section video.
+Single-page mobile/PC feedback form, same file layout as the Digital Invitation: `index.html` + `assets/`. No installation, no build, no Firebase.
+- **Event:** 14–17 January 2027 · BMICH, Colombo
 
 ## Publish free (GitHub Pages)
-1. Create a repository on GitHub and upload everything in this folder (keep the `assets` folder next to `index.html`).
+1. Create a repository on GitHub and upload everything in this folder (keep `assets` next to `index.html`).
 2. Settings → Pages → Branch: `main` / root → Save.
-3. Your link: `https://<your-username>.github.io/<repo-name>/` – share this in WhatsApp.
+3. Your link: `https://<your-username>.github.io/<repo-name>/` – share it in WhatsApp, or make it a QR code for the stall.
 
-(Netlify Drop, Cloudflare Pages or any web host also works: just upload the folder.)
+## Where do responses go?
+Every response is emailed automatically to the company the visitor selects (no WhatsApp, no buttons to tap). The list is in the `/* EDIT HERE */` block (`emails`).
+- Each response goes to the company the visitor selects: Accolade Engineering → info@accoladeengineering.com · RP Polymers → info@rppolymers.lk · Corefab → info@corefabindustries.lk · FRP → info@frp.lk · Auto Foam → info@autofoam.lk · All Companies → info@accoladeventures.com. If a mailbox is not activated yet, the response is sent to the backup Gmail (`backupTo`) with the company in the subject.
+- **One-time activation (free, FormSubmit):** after you publish the page, submit one test feedback. The Gmail inbox receives an "Activate" email from FormSubmit – open it and click the link once. After that, every response arrives automatically.
+- The page must be opened from its published link (GitHub Pages), not by double-clicking the file on a computer.
+- The visitor's email is collected automatically from their Google sign-in (verified). There is no email box on the page, so the visitor cannot see or type it; it appears only in the email you receive, and *Reply* answers the visitor directly.
+- The visitor also gets an automatic copy of their response (FormSubmit autoresponse).
+
+## Google sign-in = verified email (REQUIRED for email collection, needs a free Google Client ID)
+When the page opens, Google's sign-in prompt appears; once the visitor accepts, their name and Gmail address are filled into the form (returning visitors are signed in automatically). To switch it on:
+1. Go to console.cloud.google.com → create a project → *APIs & Services* → *OAuth consent screen* (External; fill the app name and your email; **Publish app**).
+2. *Credentials* → *Create credentials* → *OAuth client ID* → type *Web application* → under *Authorized JavaScript origins* add your page address, e.g. `https://<your-username>.github.io` → Create.
+3. Copy the Client ID and paste it into `googleClientId:''` in `index.html`, then upload the file again.
+Once the Client ID is set, visitors must sign in with Google before they can submit (like Google Forms "Collect email addresses: Verified"). With an empty Client ID no email is collected.
+
+## Company links (company auto-selected)
+Use one link or QR code per company; opening it selects that company automatically (visitors can still change it):
+- `https://YOUR-LINK/?c=accolade-engineering` · `?c=rp-polymers` · `?c=corefab` · `?c=frp` · `?c=auto-foam` · `?c=all`
 
 ## Before you send it
-- **WhatsApp preview picture:** in `index.html`, near the top, the `og:image` line points to `https://YOUR-LINK/assets/og-image.jpg`. Replace `YOUR-LINK` with your live address (for example `your-username.github.io/repo-name`).
-- **Music:** `assets/music.mp3` (Netuno Soundtracks, "Empower the Future"). Please keep to the licence terms of that track.
+- **WhatsApp preview picture:** replace `YOUR-LINK` in the `og:image` line near the top of `index.html` with your live address.
 
 ## Edit
-- Companies: the `CO` list in the script (names, and the `assets/logo-*.png` / `assets/banner-*.jpg` files). Replace any image by overwriting the file in `assets/` with the same name.
-- Contact number / website: search for `076 565 6555` and `accoladeventures.com` in `index.html` (footer).
-- Share-section background: `assets/share-bg-4k.mp4` (3840 px wide, plays once, holds the final frame) with `assets/share-bg-poster.png` as its still image.
-- The hero (3D hologram), opening (particle ring) and footer (light streaks) backgrounds are drawn in code, so they stay sharp at any resolution including 4K.
+Everything is in the `/* EDIT HERE */` block: company, event, company list, categories and company emails. Logo: overwrite `assets/accolade-logo.png`.
+Winter rain: the page always opens in the icy blue winter theme with falling rain (no buttons or options). To remove it, delete the `/* winter rain */` block at the end of the script and the `body.winter` / `.rn` lines in the style.
+Spam protection built in: hidden honeypot field and a 4-second minimum fill time.
 
-- **Winter rain:** slow-motion round raindrops fall over the whole invitation, and the gold accents are now icy blue. Speed/amount: see the `winter rain` script at the end of `index.html` (`9+Math.random()*9` = seconds per drop, bigger is slower; `60` = number of drops). Remove: delete the `<div id="rain">` line and that script.
+## Fast submit
+The thank-you screen appears immediately after pressing Submit; the email is sent in the background. If the network fails, the response is saved in the visitor's browser and retried automatically (every minute and when the connection returns).
 
-- **Images:** all logos, banners and pictures are now embedded inside `index.html`, so they show even if the `assets` folder is missing. Keep the `assets` folder next to `index.html` for the music and background video. Always extract the zip fully (do not open index.html from inside the zip) and upload the `assets` folder to GitHub too.
+## Email copy to the visitor
+The form has an Email Address box (required). The company receives the response, and the visitor automatically gets a thank-you email with a copy of their response (FormSubmit autoresponse). No Google sign-in or SMS is needed. The visitor's email also appears in the email you receive, so *Reply* answers them directly.
 
-
-- **Expo background picture:** the "The Expo" section now has the expo-hall photo behind it (embedded in `index.html`; a copy is `assets/expo-hall-bg.jpg`), behind it.
-
-- **Music:** `assets/music.mp3` is a 50-second cut (with soft fade in/out) of the background track; it loops. To use the full track, replace the file.
+## Mandatory Google sign-in
+Once `googleClientId` is filled in, the visitor sees only the "Continue with Google" button first. After signing in, the form opens, their verified email is collected automatically, and both the company and the visitor receive the response. The Email box is hidden in this mode.
